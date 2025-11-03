@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Buku - Toko Buku Online</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/data.js"></script>
+  <script src="js/stok.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>📚 Katalog Buku</h1>
+    <p>Selamat datang di ruang katalog — lihat, kelola, dan tambah koleksi buku</p>
+  </header>
+
+  <main class="stok-page">
+    <div class="stok-controls">
+      <button id="openModalBtn" class="add-btn">➕ Tambah Buku</button>
+      <button class="logout-btn" onclick="window.location.href='dashboard.html'">
+        ⬅️ Kembali
+      </button>
+    </div>
+
+    <div class="tabel-wrapper">
+      <table id="tabelBuku">
+        <thead>
+        <tr>
+            <th>Cover</th>
+            <th>Kode</th>
+            <th>Nama Buku</th>
+            <th>Jenis</th>
+            <th>Edisi</th>
+            <th>Stok</th>
+            <th>Harga</th>
+            <th>Aksi</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          <!-- Data diisi dari JS -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>📖 Toko Buku Online &copy; 2025 — Dibuat dengan ☕ oleh Sof</p>
+  </footer>
+
+  <!-- Modal Tambah Buku -->
+  <div id="modalTambah" class="modal">
+    <div class="modal-content modal-stok">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Tambah Buku Baru</h3>
+      <input type="text" id="kode" placeholder="Kode Buku" />
+      <input type="text" id="nama" placeholder="Nama Buku" />
+      <input type="text" id="jenis" placeholder="Jenis Buku" />
+      <input type="text" id="edisi" placeholder="Edisi" />
+      <input type="number" id="stok" placeholder="Stok" />
+      <input type="text" id="harga" placeholder="Harga" />
+      <button id="tambahBtn">Tambah</button>
+    </div>
+  </div>
+</body>
+</html>

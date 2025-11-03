@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Toko Buku Online</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="login-card">
+      <h2>Toko Buku Online 📚</h2>
+      <p class="subtitle">Silakan login untuk melanjutkan</p>
+
+      <div id="alert" class="alert"></div>
+
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+
+      <div class="links">
+        <button class="link-btn" onclick="showModal('forgot')">Lupa Password?</button>
+        <button class="link-btn" onclick="showModal('register')">Daftar Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Daftar -->
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('register')">&times;</span>
+      <h3>Daftar Akun Baru</h3>
+      <input type="text" placeholder="Nama Lengkap">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="primary-btn">Daftar</button>
+    </div>
+  </div>
+
+  <!-- Modal Lupa Password -->
+  <div id="forgot-modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('forgot')">&times;</span>
+      <h3>Lupa Password</h3>
+      <input type="email" placeholder="Masukkan Email">
+      <button class="primary-btn">Kirim Link Reset</button>
+    </div>
+  </div>
+</body>
+</html>

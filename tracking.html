@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/tracking.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>🚚 Tracking Pengiriman Buku</h1>
+    <p>Cek status pesanan kamu di sini!</p>
+  </header>
+
+  <main class="tracking-page">
+    <div class="tracking-box">
+      <label for="kodeTracking">Masukkan Kode Pesanan</label>
+      <input type="text" id="kodeTracking" placeholder="Contoh: ORD12345">
+      <button id="cekBtn">Cek Status</button>
+
+      <div id="hasilTracking" class="hasil-tracking"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>📚 Toko Buku Online &copy; 2025 — Tracking System by Sof</p>
+  </footer>
+</body>
+</html>
