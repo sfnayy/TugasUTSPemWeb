@@ -1,0 +1,735 @@
+/* ===================================================================
+   style.css - Tema Perpustakaan (Login, Dashboard, Stok, Checkout, Tracking)
+   =================================================================== */
+
+/* ---------- Variables (colors) ---------- */
+:root {
+  --wood-dark: #8b5e3c; /* Cokelat Kayu Tua - Primary Action/BG Header */
+  --wood-mid: #c7a06a; /* Cokelat Kayu Sedang - Border/Accent */
+  --paper: #f5ede0; /* Kertas (Light Background) */
+  --paper-2: #fffaf3; /* Kertas Paling Cerah (Input/Card BG) */
+  --bg-top: #d2b48c; /* Beige - Gradient Top */
+  --text: #4b2e15; /* Cokelat Teks Utama */
+  --muted: #7a5a3c; /* Cokelat Muted/Subtitel */
+  --accent: #5b3a1f; /* Cokelat Aksen/Hover */
+  --danger: #c03d1f; /* Merah Bahaya (Logout/Error) */
+  --danger-bg: #f6d2c0; /* Latar Belakang Error */
+  --danger-text: #5a2612; /* Teks Error */
+  --warning-bg: #ffeccc; /* Latar Belakang Warning */
+  --warning-text: #b34c00; /* Teks Warning */
+}
+
+/* ========== RESET ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== BODY & LAYOUT ========== */
+/* Full page gradient background (consistent) */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Menggunakan variabel CSS untuk konsistensi */
+  background: linear-gradient(135deg, var(--bg-top), var(--wood-dark));
+}
+
+/* Main area takes remaining space so footer sits bottom */
+main,
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centered container helper (for pages that use centered card) */
+.container-centered {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ========== HEADER (used in full-width pages like stok) ========== */
+.header {
+  background: var(--wood-dark);
+  color: var(--paper-2);
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 4px solid var(--wood-mid);
+}
+.header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+}
+.header p {
+  opacity: 0.95;
+  color: var(--paper-2);
+}
+
+/* HEADER STOK (Override sedikit untuk stok) */
+.header--stok {
+  padding: 24px 20px;
+}
+
+/* ========== FOOTER (consistent and sticky) ========== */
+.footer {
+  background: var(--wood-dark);
+  color: var(--paper-2);
+  text-align: center;
+  padding: 14px 12px;
+  border-top: 4px solid var(--bg-top);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+.login-wrapper {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Mengganti hardcoded color dengan variabel */
+  background: linear-gradient(135deg, var(--bg-top), var(--wood-dark));
+  padding: 20px;
+}
+
+.login-card {
+  /* Mengganti hardcoded color dengan variabel */
+  background: var(--paper);
+  border: 2px solid var(--wood-mid);
+  width: 100%;
+  max-width: 400px;
+  padding: 45px 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.login-card h2 {
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.login-card .subtitle {
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+/* Input styling */
+.login-card label {
+  display: block;
+  text-align: left;
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  /* Mengganti hardcoded color dengan variabel */
+  border: 1px solid var(--wood-mid);
+  background-color: var(--paper-2);
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.login-card input:focus {
+  outline: none;
+  /* Mengganti hardcoded color dengan variabel */
+  border-color: var(--wood-dark);
+}
+
+/* ========== Button Login & General Buttons (Form) ========== */
+.login-card button,
+.checkout-form button,
+.tracking-box button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px; /* Diperbarui untuk konsistensi */
+  /* Mengganti hardcoded color dengan variabel */
+  background-color: var(--wood-dark);
+  color: #fff; /* White */
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  margin-top: 5px; /* Hanya relevan untuk login */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover,
+.checkout-form button:hover,
+.tracking-box button:hover {
+  /* Mengganti hardcoded color dengan variabel */
+  background-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ========== Link kecil: daftar / lupa password ========== */
+.links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 10px;
+  /* Mengganti hardcoded color dengan variabel */
+  border-top: 1px solid var(--bg-top);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--wood-dark);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.3s;
+  flex: 1;
+  text-align: center;
+}
+
+.link-btn:hover {
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* =========================
+   Modal popup (daftar / lupa password)
+========================= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  /* Mengganti hardcoded color dengan variabel */
+  background: var(--paper);
+  border: 2px solid var(--wood-mid); /* Menggunakan wood-mid sebagai ganti #b69169 untuk konsistensi */
+  margin: 10% auto;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 340px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  position: relative;
+}
+
+.modal-content h3 {
+  text-align: center;
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--wood-dark);
+  transition: color 0.2s;
+}
+.close:hover {
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--accent);
+}
+
+/* =========================
+   Alert / error login
+========================= */
+.alert {
+  display: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.alert.show {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.alert.error {
+  /* Mengganti hardcoded color dengan variabel */
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+  border-left: 4px solid var(--danger);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== DASHBOARD (box/grid to the side / cards) ========== */
+.dashboard-container {
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+}
+.dashboard-header {
+  color: var(--paper-2);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.dashboard-header h2 {
+  font-size: 1.6rem;
+  color: var(--paper-2);
+  margin-bottom: 4px;
+}
+.dashboard-header p {
+  color: #fff5e9; /* Warna mirip paper-2 tapi sedikit lebih gelap */
+  opacity: 0.95;
+  margin-bottom: 6px;
+}
+
+/* menu grid (cards box-box) */
+.menu-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.menu-card {
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  border: 2px solid var(--wood-mid);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.menu-card .icon {
+  font-size: 1.8rem;
+}
+.menu-card h3 {
+  color: var(--wood-dark);
+  margin: 0;
+  font-size: 1.05rem;
+}
+.menu-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* hover effect */
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  background: linear-gradient(180deg, var(--paper-2), var(--paper));
+}
+
+/* logout button in dashboard */
+.logout-btn {
+  background: var(--danger);
+  border: none;
+  color: var(--paper-2);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.logout-btn:hover {
+  background: #a12b23; /* Darker danger */
+  transform: scale(1.03);
+}
+
+/* ========== STOK / KATALOG (full-width "blok" style) ========== */
+.stok-page {
+  background: var(--paper);
+  padding: 28px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* controls (top bar above tabel) */
+.stok-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* buttons add/back */
+.add-btn,
+.back-btn {
+  background: var(--wood-dark);
+  color: var(--paper-2);
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+.add-btn:hover,
+.back-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* tabel styling */
+.tabel-wrapper {
+  width: 100%;
+  overflow: auto;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper-2);
+  border: 2px solid var(--wood-mid);
+  border-radius: 8px;
+  overflow: hidden;
+}
+th,
+td {
+  padding: 12px 14px;
+  border: 1px solid var(--wood-mid);
+  text-align: center;
+  font-size: 0.98rem;
+}
+th {
+  background: var(--wood-dark);
+  color: var(--paper-2);
+  font-weight: 700;
+}
+tr:nth-child(even) {
+  background: #fff6ea; /* Slightly lighter paper-2 */
+}
+
+/* modal for stok (inputs) uses .modal .modal-content */
+.modal-stok input[type="text"],
+.modal-stok input[type="number"] {
+  width: 92%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  /* Mengganti hardcoded color dengan variabel */
+  border: 1px solid var(--wood-mid);
+  background: var(--paper-2);
+}
+.modal-stok button {
+  width: 92%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: none;
+  background: var(--wood-dark);
+  color: var(--paper-2);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.modal-stok button:hover {
+  background: var(--accent);
+}
+
+/* ========== CHECKOUT PAGE ========== */
+.checkout-page {
+  flex: 1;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(
+    --paper
+  ); /* Mengganti hardcoded color dengan variabel */
+}
+
+.checkout-form {
+  background: var(--paper-2); /* Mengganti hardcoded color dengan variabel */
+  border: 2px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  padding: 30px 40px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout-form label {
+  color: var(--text); /* Mengganti hardcoded color dengan variabel */
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.checkout-form input,
+.checkout-form select {
+  padding: 10px 12px;
+  border: 1px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  border-radius: 8px;
+  background-color: var(
+    --paper-2
+  ); /* Mengganti hardcoded color dengan variabel */
+  font-size: 0.95rem;
+}
+
+.checkout-form button {
+  /* Sudah digabungkan di Button Login & General Buttons */
+  margin-top: 0; /* Override margin-top dari general button */
+}
+
+.total-container {
+  background: #f1e1c6; /* Sedikit berbeda dari paper/paper-2 */
+  border: 1px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  border-radius: 8px;
+  padding: 10px 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ========== TRACKING PAGE ========== */
+.tracking-page {
+  flex: 1;
+  background-color: var(
+    --paper
+  ); /* Mengganti hardcoded color dengan variabel */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.tracking-box {
+  background: var(--paper-2); /* Mengganti hardcoded color dengan variabel */
+  border: 2px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  border-radius: 14px;
+  padding: 30px 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracking-box label {
+  font-weight: 600;
+  color: var(--text); /* Mengganti hardcoded color dengan variabel */
+}
+
+.tracking-box input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  background-color: var(
+    --paper-2
+  ); /* Mengganti hardcoded color dengan variabel */
+}
+
+.tracking-box button {
+  /* Sudah digabungkan di Button Login & General Buttons */
+  margin-top: 0; /* Override margin-top dari general button */
+}
+
+.hasil-tracking {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--text); /* Mengganti hardcoded color dengan variabel */
+}
+
+.warning {
+  /* Mengganti hardcoded color dengan variabel */
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.tracking-result {
+  background: var(--paper-2); /* Mengganti hardcoded color dengan variabel */
+  border: 2px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  color: var(--text); /* Mengganti hardcoded color dengan variabel */
+}
+
+.tracking-result h3 {
+  color: var(--wood-dark); /* Mengganti hardcoded color dengan variabel */
+  margin-bottom: 10px;
+}
+
+.tracking-result p {
+  margin: 4px 0;
+}
+
+.riwayat {
+  background: #f1e1c6; /* Sedikit berbeda dari paper/paper-2 */
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.log-item {
+  border-bottom: 1px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  padding: 8px 0;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+/* ========== RESPONSIVE TWEAKS ========== */
+@media (max-width: 900px) {
+  .login-card {
+    padding: 20px;
+    margin: 20px;
+  }
+  .stok-page {
+    padding: 20px;
+  }
+  .header h1 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
+  .header {
+    padding: 20px 12px;
+  }
+  .stok-page {
+    padding: 16px;
+  }
+  th,
+  td {
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+  }
+}
+
+/* ========== Small Animations ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ========== UTILITY CLASSES ========== */
+.text-center {
+  text-align: center;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.p-12 {
+  padding: 12px;
+}
+.cover-img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--wood-mid); /* Mengganti hardcoded color dengan variabel */
+  display: block;
+  margin: 0 auto;
+}
+.pesan-btn {
+  background-color: var(
+    --wood-dark
+  ); /* Mengganti hardcoded color dengan variabel */
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.pesan-btn:hover {
+  background-color: var(
+    --accent
+  ); /* Mengganti hardcoded color dengan variabel */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+/* ===================================================================
+   End of CSS
+   =================================================================== */
